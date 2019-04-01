@@ -1,12 +1,16 @@
 # 
 
+Page Global Directory указатель можно получить с помощью функции pgd_offset().
+Page Upper Directory указатель можно получить с помощью функции pud_offset().
+Page Middle Directory указатель можно получить с помощью функции pmd_offset().
+Page Table Entry указатель можно получить с помощью функции pte_offset_map()
 
 # В коде это выглядит, как:
 ```c
-static struct page * travel_to_page_table(struct task_struct *task,
+static struct page * travel_to_page_table(struct vm_area_struct *mmap,
 					  unsigned long address) {
     struct page *page = NULL;
-    struct mm_struct *mm = task->mm;
+    struct mm_struct *mm = mmap->mm;
 
     //pdg_t pgd;
     //pgd = mm -> pgd;
@@ -53,4 +57,20 @@ static struct page * travel_to_page_table(struct task_struct *task,
 
     return page;
 }
+
+void find_pages(struct task_struct *task) {
+    struct mm_struct *mm = task->mm;
+    struct vm_area_struct *mmap = mm->mmap;
+    unsigned long start = mmap->vm_start;
+    unsigned long end = mmap->vm_end;
+    unsigned long next;
+
+    struct page *page = NULL;
+
+    do {
+        page = travel_to_page_table(mmap, start);
+        next = start + step?; //я не понял как вычислить вот этот шаг
+    } while (start = next, start < end);
+}
+
 ```
