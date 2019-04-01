@@ -49,6 +49,8 @@ static struct page * travel_to_page_table(struct task_struct *task,
     if (page)
         printk(KERN_INFO "\tPage frame struct is %p", page);
 
+    pte_unmap(ptep);
+
     return page;
 }
 ```
