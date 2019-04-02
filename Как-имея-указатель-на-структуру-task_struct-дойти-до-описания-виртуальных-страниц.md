@@ -76,7 +76,7 @@ void find_pages(struct task_struct *task) {
 
     do {
         page = travel_to_page_table(mmap, start);
-        next = start + step?; //я не понял как вычислить вот этот шаг
+        next = start + 4000;
     } while (start = next, start < end);
 }
 
